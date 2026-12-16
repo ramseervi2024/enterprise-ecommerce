@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title th:text="${pageTitle}">RAJVAStra</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --maroon: #761d2a;
+            --cream: #fff8e8;
+            --mustard: #d59b2d
+        }
+
+        body {
+            background: var(--cream)
+        }
+
+        .navbar,
+        .bg-maroon {
+            background: var(--maroon) !important
+        }
+
+        .hero {
+            background: linear-gradient(rgba(58, 20, 20, .62), rgba(58, 20, 20, .62)), url('/images/rajasthan-pattern.svg') center/cover;
+            padding: 110px 20px
+        }
+
+        .text-maroon {
+            color: var(--maroon)
+        }
+
+        .card-product {
+            border: 0;
+            box-shadow: 0 6px 18px #5c2b1614
+        }
+
+        .product-art {
+            height: 230px;
+            background: linear-gradient(135deg, #f3d49a, #b56767);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/">RAJVAStra</a>
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div id="nav" class="collapse navbar-collapse">
+            <form class="mx-auto d-flex" action="/shop">
+                <input class="form-control me-2" name="query" placeholder="Search sarees, lehenga, mojari...">
+                <button class="btn btn-warning">Search</button>
+            </form>
+            <div class="d-flex gap-2">
+                <a class="nav-link text-white" href="/shop">Shop</a>
+                <a sec:authorize="isAnonymous()" class="btn btn-outline-light" href="/login">Login</a>
+                <a sec:authorize="hasRole('ADMIN')" class="btn btn-warning" href="/admin">Admin Dashboard</a>
+                <a sec:authorize="hasRole('VENDOR')" class="btn btn-warning" href="/vendor">Vendor Dashboard</a>
+                <a sec:authorize="hasRole('CUSTOMER')" class="btn btn-outline-light" href="/customer">Customer Dashboard</a>
+                <a sec:authorize="isAuthenticated() and !hasRole('ADMIN') and !hasRole('VENDOR') and !hasRole('CUSTOMER')" class="btn btn-outline-light" href="/customer">Dashboard</a>
+                <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                    <button class="btn btn-warning">Logout</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</nav>
+<section class="hero text-white text-center">
+    <h1 class="display-5 fw-bold">Royal Rajasthan, Crafted by Hand</h1>
+    <p class="lead">Bandhani · Leheriya · Lehengas · Mojari · Handicrafts</p>
+    <a href="/shop" class="btn btn-warning btn-lg">Explore the Collection</a>
+</section>
+<main class="container py-5">
+    <h2 class="h4 mb-4 text-maroon">Shop by Rajasthan Tradition</h2>
+    <div class="row g-3 mb-5">
+        <div class="col-6 col-md-3" th:each="category:${categories}">
+            <a class="card text-decoration-none text-dark h-100" th:href="@{/shop(category=${category.id})}">
+                <div class="card-body text-center">
+                    <b th:text="${category.name}">Category</b>
+                </div>
+            </a>
+        </div>
+    </div>
+    <h2 class="h4 mb-4 text-maroon">Featured Artisan Finds</h2>
+    <div class="row g-4">
+        <div class="col-sm-6 col-lg-3" th:each="p:${featured}">
+            <div class="card card-product h-100">
+                <div class="product-art" th:text="${p.name}">Product</div>
+                <div class="card-body">
+                    <h3 class="h6" th:text="${p.name}"></h3>
+                    <p class="text-secondary small mb-1" th:text="${p.fabric}"></p>
+                    <strong class="text-maroon">₹ <span th:text="${p.base_price}"></span></strong>
+                    <a class="btn btn-outline-danger btn-sm float-end" th:href="@{/product/{id}(id=${p.id})}">View</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<footer class="bg-maroon text-white py-4">
+    <div class="container d-flex justify-content-between">
+        <span>RAJVAStra · Rajasthan Ethnic Fashion</span>
+        <span>Secure Indian Marketplace</span>
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

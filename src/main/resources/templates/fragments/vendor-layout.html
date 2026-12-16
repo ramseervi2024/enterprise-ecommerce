@@ -1,0 +1,15 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"><body>
+<aside th:fragment="sidebar(active)" class="vendor-sidebar">
+  <div class="brand"><span class="brand-mark">RV</span><div><strong>RAJVAStra</strong><small>Vendor Panel</small></div></div>
+  <nav>
+    <a th:classappend="${active=='dashboard'}?'active':''" href="/vendor"><span>▦</span> Dashboard</a>
+    <a th:classappend="${active=='products'}?'active':''" href="/vendor/products"><span>◈</span> My Products</a>
+    <a th:classappend="${active=='product-new'}?'active':''" href="/vendor/products/new"><span>＋</span> Add Product</a>
+    <a th:classappend="${active=='orders'}?'active':''" href="/vendor/orders"><span>▤</span> Orders</a>
+  </nav>
+  <form th:action="@{/logout}" method="post" class="logout-form"><input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"><button type="submit">↪ Logout</button></form>
+</aside>
+<header th:fragment="header(title)" class="panel-header"><div><small>RAJVAStra Seller Centre</small><h1 th:text="${title}">Page title</h1></div><div class="header-actions"><a href="/" title="View website">◉ Website</a><div class="avatar">V</div></div></header>
+</body></html>
+
